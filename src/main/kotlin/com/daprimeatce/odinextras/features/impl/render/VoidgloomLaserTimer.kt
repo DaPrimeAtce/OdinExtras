@@ -23,7 +23,7 @@ import kotlin.collections.set
 
 object VoidgloomLaserTimer : Module(
     name = "Voidgloom Laser Timer",
-    description = "Displays a timer for when the lasers of a voidgloom will end.",
+    description = "Displays a timer for when the lasers of a voidgloom will end."
 ) {
     private val size by NumberSetting("Text Scale", 1f, 0.5..2.0, 0.1f, desc = "Scale of timer.")
 
