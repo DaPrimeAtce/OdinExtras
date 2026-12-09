@@ -21,9 +21,9 @@ import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.HitResult
 import kotlin.collections.set
 
-object VoidgloomLasers : Module(
-    name = "Voidgloom Lasers",
-    description = "Displays a timer for when the lasers of a voidgloom will end."
+object VoidgloomLaserTimer : Module(
+    name = "Voidgloom Laser Timer",
+    description = "Displays a timer for when the lasers of a voidgloom will end.",
 ) {
     private val size by NumberSetting("Text Scale", 1f, 0.5..2.0, 0.1f, desc = "Scale of timer.")
 

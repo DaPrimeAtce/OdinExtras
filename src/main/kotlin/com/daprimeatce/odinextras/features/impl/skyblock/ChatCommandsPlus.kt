@@ -86,7 +86,7 @@ object ChatCommandsPlus : Module(
 
     private val dtReason = mutableListOf<Pair<String, String>>()
     private var dtAlert = false
-    val blacklist: MutableList<String> by ListSetting("Blacklist", mutableListOf())
+    val blacklist by ListSetting("Blacklist", mutableListOf())
 
     private lateinit var commands: List<ChatCommand>
 

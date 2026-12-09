@@ -21,7 +21,7 @@ object SlayerDisplay : Module(
     private val slayerNames = listOf(
         "Revenant Horror", "Atoned Horror",
         "Tarantula Broodfather", "Primordial Broodfather", "Conjoined Brood",
-        "Sven Packmaster",
+        "Sven Packmaster", "Packmaster Soul",
         "Voidgloom Seraph",
         "Inferno Demonlord", "ⓉⓎⓅⒽⓄⒺⓊⓈ", "ⓆⓊⒶⓏⒾⒾ",
         "Riftstalker Bloodfiend"
@@ -49,20 +49,25 @@ object SlayerDisplay : Module(
 
     @Suppress("unused")
     private val hud by HUD(name, "Displays slayer info in the HUD.", example = {
-        textDim("§c03:00", 0, 0)
-        val exampleWidth =
-            textDim("§r§2Revenant Horror I §c0§r/§a500§r§c❤", 0, mc.font.lineHeight + 5, shadow = true).first
-        return@HUD exampleWidth to 2 * mc.font.lineHeight + 5 }) {
+        textDim("§c03:00", 0, 0, shadow = true)
+        textDim("§r§2Revenant Horror I §c0§r/§a500§r§c❤", 0, mc.font.lineHeight + 5, shadow = true)
+        return@HUD mc.font.width("§r§2Revenant Horror I §c0§r/§a500§r§c❤") to 2 * mc.font.lineHeight + 5
+    }) {
+        val exampleWidth = mc.font.width("§r§2Revenant Horror I §c0§r/§a500§r§c❤")
+        val height = 2 * mc.font.lineHeight + 5
 
-        val time = timeText
-        if (time != null) {
-            textDim("§c$time", 0, 0, shadow = true)
-            timeExtra?.let { textDim(it, 40, 0, shadow = true) }
+        val health = healthText ?: return@HUD
+        val healthWidth = mc.font.width(health)
+        val left = (exampleWidth - healthWidth) / 2
+
+        timeText?.let { textDim("§c$it", left, 0, shadow = true) }
+        timeExtra?.let { extra ->
+            val extraWidth = mc.font.width(extra)
+            textDim(extra, left + healthWidth / 2 - extraWidth / 2, 0, shadow = true)
         }
+        textDim(health, left, mc.font.lineHeight + 5, shadow = true)
 
-        val health = healthText
-        val width = if (health != null) textDim(health, 0, mc.font.lineHeight + 5, shadow = true).first else 0
-        width to 2 * mc.font.lineHeight + 5
+        exampleWidth to height
     }
 
     init {
