@@ -1,4 +1,4 @@
-package com.daprimeatce.odinextras.mixin;
+/*package com.daprimeatce.odinextras.mixin;
 
 import com.daprimeatce.odinextras.features.impl.render.ClickGuiAddon;
 import com.odtheking.odin.features.Module;
@@ -23,4 +23,4 @@ abstract class MixinPanel {
         if (!ClickGuiAddon.alphabetical()) return original;
         return Comparator.comparing(m -> m.getName().toLowerCase());
     }
-}
+}*/

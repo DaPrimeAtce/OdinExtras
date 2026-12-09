@@ -9,10 +9,30 @@ import com.daprimeatce.odinextras.features.impl.skyblock.*
 import com.daprimeatce.odinextras.features.impl.nether.*
 import com.daprimeatce.odinextras.features.impl.render.*
 import com.daprimeatce.odinextras.features.impl.dungeon.*
+import com.daprimeatce.odinextras.utils.MiscUtils
+import com.odtheking.odin.clickgui.ClickGUI
+import com.odtheking.odin.clickgui.ui.Panel
+import com.odtheking.odin.features.impl.render.ClickGUIModule.PanelData
 import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback
 
 object OdinExtras : ClientModInitializer {
+
+    // Register modules by adding to the list
+    val modules = listOf(OdinExtrasClickGUI,
+        // no Boss category modules yet    // Boss
+        TeammateDeaths, TeammateNametags,   // Dungeon
+        KuudraEatenTimer,   // Kuudra
+        Chat, ClockDisplay, CPSDisplay, DroppedItemScale, ReindrakeHealthDisplay, SlayerDisplay, VoidgloomLasers,   // Render
+        ArrowPoisonDisplay, ChatCommandsPlus, ChatLogger, ServerAlert   // Skyblock
+    )
+
+    val clickGUI: ClickGUI by lazy {
+        ClickGUI(modules.groupBy { it.category }.map { (category, modules) ->
+            val data = OdinExtrasClickGUI.panelSetting.getOrPut(category.name) { PanelData(category.x, category.y) }
+            Panel(category, modules, data)
+        })
+    }
 
     override fun onInitializeClient() {
         println("OdinExtras initialized!")
@@ -28,13 +48,7 @@ object OdinExtras : ClientModInitializer {
         listOf(this).forEach { EventBus.subscribe(it) }
 
         // Register modules by adding to the list
-        ModuleManager.registerModules(ModuleConfig("OdinExtras.json"),
-            // no Boss category modules yet    // Boss
-            TeammateDeaths, TeammateNametags,   // Dungeon
-            KuudraEatenTimer,   // Kuudra
-            Chat, ClockDisplay, CPSDisplay, DroppedItemScale, ReindrakeHealthDisplay, SlayerDisplay, VoidgloomLasers,   // Render
-            ArrowPoisonDisplay, ChatCommandsPlus, ChatLogger, ServerAlert   // Skyblock
-        )
+        ModuleManager.registerModules(ModuleConfig("OdinExtras.json"), *modules.toTypedArray())
 
         // Registering too early uses default values rather than values stored in the config
         ChatCommandsPlus.registerChatCommandsOnInitializeClient()
@@ -43,9 +57,10 @@ object OdinExtras : ClientModInitializer {
         TickTimersAddon.register()
         MapInfoAddon.register()
         LeapMenuAddon.register()
-        ClickGuiAddon.register()
+//        ClickGuiAddon.register()
+        RagnarockAddon.register()
 
-        ModuleManager.loadConfigurations()
+        MiscUtils.loadConfigurations()
     }
 }
 

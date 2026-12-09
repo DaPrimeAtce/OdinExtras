@@ -48,13 +48,11 @@ object SlayerDisplay : Module(
     )
 
     @Suppress("unused")
-    private val hud by HUD(name, "Displays slayer info in the HUD.") { example ->
-        if (example) {
-            textDim("§c03:00", 0, 0)
-            val exampleWidth =
-                textDim("§r§2Revenant Horror I §c0§r/§a500§r§c❤", 0, mc.font.lineHeight + 5, shadow = true).first
-            return@HUD exampleWidth to 2 * mc.font.lineHeight + 5
-        }
+    private val hud by HUD(name, "Displays slayer info in the HUD.", example = {
+        textDim("§c03:00", 0, 0)
+        val exampleWidth =
+            textDim("§r§2Revenant Horror I §c0§r/§a500§r§c❤", 0, mc.font.lineHeight + 5, shadow = true).first
+        return@HUD exampleWidth to 2 * mc.font.lineHeight + 5 }) {
 
         val time = timeText
         if (time != null) {

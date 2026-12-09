@@ -69,7 +69,7 @@ object MapInfoAddon {
 
                 if (score300CustomTitle.value.isNotEmpty()) alert(score300CustomTitle.value.replace("&", "§"))
                 if (score300Message.value.isNotEmpty()) sendCommand("pc ${score300Message.value}")
-                modMessage("§b${DungeonUtils.score} §ascore reached in §6${DungeonUtils.dungeonTime} §8|| §e${DungeonUtils.floor?.name}§8.")
+                modMessage("§b${DungeonUtils.score} §ascore reached in §6${DungeonUtils.dungeonTime} §8|| §e${DungeonUtils.floor?.name}§8.", "§3Odin §8»§r ")
             }
         }
 

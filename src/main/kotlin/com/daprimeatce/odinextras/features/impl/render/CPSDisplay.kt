@@ -26,7 +26,7 @@ object CPSDisplay : Module(
     private val textSpacing by NumberSetting("Text Spacing", 15f, 10.0..20.0, 1f, desc = "The spacing between the click counter and the button name.")
 
     @Suppress("unused")
-    private val hud by HUD("Display", "Displays your clicks per second in the HUD.", false) {
+    private val hud by HUD("Display", "Displays your clicks per second in the HUD.", false, example = {textDim("placeholder", 0 ,0)}) {
         leftClicks.removeAll { System.currentTimeMillis() - it > 1000 }
         rightClicks.removeAll { System.currentTimeMillis() - it > 1000 }
 

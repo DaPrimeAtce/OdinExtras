@@ -27,31 +27,29 @@ object Chat: Module(
     private const val MESSAGE_LIFETIME = 3000 // milliseconds
     private var lastRemovedTime = -1L
     private val implosionHudMessages = ArrayDeque<ImplosionHudMessage>()
-    private val implosionHud by HUD("Implosion HUD", "Displays the Implosion/Wither Impact's damage message as a custom HUD.") {
-        if (it) textDim("§7Your Implosion hit §c10 §7enemies for §c100,000,000 §7damage.", 0,0)
-        else {
-            // i dont even know bro
+    private val implosionHud by HUD("Implosion HUD", "Displays the Implosion/Wither Impact's damage message as a custom HUD.", example = {textDim("§7Your Implosion hit §c10 §7enemies for §c100,000,000 §7damage.", 0,0) }) {
+        // i dont even know bro
 
-            val currentTime = System.currentTimeMillis()
-            while (implosionHudMessages.isNotEmpty() && currentTime - implosionHudMessages.first().messageTime > MESSAGE_LIFETIME) {
-                implosionHudMessages.removeFirst()
-                lastRemovedTime = currentTime
-            }
-
-            val lineHeight = Minecraft.getInstance().font.lineHeight
-            var yOffset = (lineHeight * (1f - easeOut((currentTime - lastRemovedTime) / 300f))).toInt()
-
-            implosionHudMessages.forEachIndexed { index, message ->
-                val lifetime = currentTime - message.messageTime
-                val xOffset = (100 * ((1f - easeOut(lifetime / 300f)) + easeIn((lifetime - (MESSAGE_LIFETIME - 300)) / 300f))).toInt()
-
-                var y = index * lineHeight + yOffset
-                if (implosionHudDirection) y *= -1
-                textDim(ChatUtils.toColoredString(message.message), xOffset, y)
-            }
-
-            textDim("", 0, 0)
+        val currentTime = System.currentTimeMillis()
+        while (implosionHudMessages.isNotEmpty() && currentTime - implosionHudMessages.first().messageTime > MESSAGE_LIFETIME) {
+            implosionHudMessages.removeFirst()
+            lastRemovedTime = currentTime
         }
+
+        val lineHeight = Minecraft.getInstance().font.lineHeight
+        var yOffset = (lineHeight * (1f - easeOut((currentTime - lastRemovedTime) / 300f))).toInt()
+
+        implosionHudMessages.forEachIndexed { index, message ->
+            val lifetime = currentTime - message.messageTime
+            val xOffset = (100 * ((1f - easeOut(lifetime / 300f)) + easeIn((lifetime - (MESSAGE_LIFETIME - 300)) / 300f))).toInt()
+
+            var y = index * lineHeight + yOffset
+            if (implosionHudDirection) y *= -1
+            textDim(ChatUtils.toColoredString(message.message), xOffset, y)
+        }
+
+        textDim("", 0, 0)
+
     }
     private val implosionHudDirection: Boolean by BooleanSetting("Flip Implosion HUD", false, "Makes messages stack up instead of down.").withDependency { implosionHud.enabled }
 

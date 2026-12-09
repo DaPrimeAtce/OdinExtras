@@ -9,7 +9,6 @@ import com.odtheking.odin.clickgui.settings.impl.StringSetting
 import com.odtheking.odin.events.MessageEvent
 import com.odtheking.odin.events.core.on
 import com.odtheking.odin.features.Module
-import com.odtheking.odin.features.ModuleManager
 import com.odtheking.odin.utils.modMessage
 import java.net.URI
 import java.net.http.HttpClient
@@ -42,7 +41,7 @@ object ChatLogger : Module(
                 webhookUrl = ""
                 webhookName = "OdinExtras"
                 privacyInfo[0] = mc.player!!.name.string
-                ModuleManager.saveConfigurations()
+                config?.save()
                 modMessage("§bDetected a different username,§c clearing webhook information from the Chat Logger module.", "§3Odin§aExtras §b(Privacy Clear) §8»§r ")
                 return@on
             }

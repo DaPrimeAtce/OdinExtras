@@ -3,10 +3,10 @@ package com.daprimeatce.odinextras.commands
 import com.github.stivais.commodore.Commodore
 import com.odtheking.odin.OdinMod.mc
 import com.odtheking.odin.utils.modMessage
-import com.odtheking.odin.features.ModuleManager
 import com.daprimeatce.odinextras.features.impl.skyblock.ChatCommandsPlus.blacklist
 import com.daprimeatce.odinextras.features.impl.skyblock.ChatCommandsPlus.replacements
 import com.daprimeatce.odinextras.features.impl.skyblock.ChatCommandsPlus.help
+import com.daprimeatce.odinextras.utils.MiscUtils
 
 val chatCmdsPlusCommand = Commodore("chatcommands") {
 
@@ -31,7 +31,7 @@ val chatCmdsPlusCommand = Commodore("chatcommands") {
             if (name.equals(mc.player?.name?.string, true)) return@runs modMessage("You can't blacklist yourself!")
             modMessage("Added $name to blacklist.")
             blacklist.add(lowercase)
-            ModuleManager.saveConfigurations()
+            MiscUtils.saveConfigurations()
         }
 
         literal("remove").runs { name: String ->
@@ -39,13 +39,13 @@ val chatCmdsPlusCommand = Commodore("chatcommands") {
             if (lowercase !in blacklist) return@runs modMessage("$name isn't in the blacklist.")
             modMessage("Removed $name from blacklist.")
             blacklist.remove(lowercase)
-            ModuleManager.saveConfigurations()
+            MiscUtils.saveConfigurations()
         }
 
         literal("clear").runs {
             modMessage("Blacklist cleared.")
             blacklist.clear()
-            ModuleManager.saveConfigurations()
+            MiscUtils.saveConfigurations()
         }
 
         literal("list").runs {

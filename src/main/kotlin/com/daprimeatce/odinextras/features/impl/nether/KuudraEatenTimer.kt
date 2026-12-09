@@ -23,17 +23,14 @@ object KuudraEatenTimer : Module(
     private var ticks = -1
 
     @Suppress("unused")
-    private val hud by HUD(name, desc = "Shows time remaining until eaten.") {
-        if (it) {
-            textDim("§bEaten in " + if (select == TimerTypes.MILLISECONDS) "§a500ms" else "§a10t", 0, 0)
-        } else if (KuudraUtils.inKuudra && ticks > cooldownTicks) {
+    private val hud by HUD(name, desc = "Shows time remaining until eaten.", example = {textDim("§bEaten in " + if (select == TimerTypes.MILLISECONDS) "§a500ms" else "§a10t", 0, 0) }) {
+        if (KuudraUtils.inKuudra && ticks > cooldownTicks) {
             val displayTicks = ticks - cooldownTicks
             var text = "§bEaten in " + color(displayTicks)
             text += if (select == TimerTypes.MILLISECONDS) "${(displayTicks) * 50}ms" else "${displayTicks}t"
-
             textDim(text, 0, 0)
         } else {
-            return@HUD 0 to 0
+            return@HUD
         }
     }
 

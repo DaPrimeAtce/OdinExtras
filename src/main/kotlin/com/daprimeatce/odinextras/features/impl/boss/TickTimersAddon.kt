@@ -9,6 +9,7 @@ import com.odtheking.odin.events.core.EventBus
 import com.odtheking.odin.events.core.on
 import com.odtheking.odin.features.ModuleManager
 import com.odtheking.odin.features.impl.boss.TickTimers
+import com.odtheking.odin.utils.render.getStringWidth
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
 
@@ -19,8 +20,8 @@ object TickTimersAddon {
     var stormMoveTickTime = 138
     var stormEnrageTickTime = 66
 
-    val stormMove = TickTimers.HUD("Storm Move Hud", "Displays a timer for when Storm will begin to move after lightning. (Recommended to be used only if your party is crushing purple pillar instead of green pillar.)") { example -> drawStormMove(example) }
-    val stormEnrage = TickTimers.HUD("Storm Enrage Hud", "Displays a timer for when to jump under the Yellow pillar during storm for mage.") { example -> drawStormEnrage(example) }
+    val stormMove = TickTimers.HUD("Storm Move Hud", "Displays a timer for when Storm will begin to move after lightning. (Recommended to be used only if your party is crushing purple pillar instead of green pillar.)", example = {drawStormMove(true)}) {drawStormMove(false)}
+    val stormEnrage = TickTimers.HUD("Storm Enrage Hud", "Displays a timer for when to jump under the Yellow pillar during storm for mage.", example = {drawStormEnrage(true)}) {drawStormEnrage(false)}
 
     private val displayInTicks get() = TickTimers.settings["Display in Ticks"]?.value == true
     private val displaySymbol get() = TickTimers.settings["Display Symbol"]?.value == true
@@ -43,15 +44,15 @@ object TickTimersAddon {
 
 
     private fun GuiGraphicsExtractor.drawStormMove(example: Boolean): Pair<Int, Int> {
-        if (example) text(Minecraft.getInstance().font, formatTimer(138, 138, "§c§lStorm will move in: "), 0, 0, 0xFFFFFFFF.toInt())
+        if (example) text(Minecraft.getInstance().font, formatTimer(98, 98, "§c§lStorm will move in: "), 0, 0, 0xFFFFFFFF.toInt())
         else if (stormMoveTickTime >= 0 && stormMoveTriggered) text(Minecraft.getInstance().font, formatTimer(stormMoveTickTime, 98, "§c§lStorm will move in: "), 0, 0, 0xFFFFFFFF.toInt())
-        return 140 to 10
+        return getStringWidth("§c§lStorm   will   move   in: 4.90s") to 10
     }
 
     private fun GuiGraphicsExtractor.drawStormEnrage(example: Boolean): Pair<Int, Int> {
         if (example) text(Minecraft.getInstance().font, formatTimer(66, 66, "§bJump: "), 0, 0, 0xFFFFFFFF.toInt())
         else if (stormEnrageTickTime >= 0 && stormEnrageTriggered) text(Minecraft.getInstance().font, formatTimer(stormEnrageTickTime, 66, "§bJump: "), 0, 0, 0xFFFFFFFF.toInt())
-        return 60 to 10
+        return getStringWidth("§bJump: 3.30s") to 10
     }
 
 
@@ -76,7 +77,7 @@ object TickTimersAddon {
         EventBus.subscribe(this)
     }
 
-    private fun formatTimer(time: Int, max: Int, prefix: String?): String {
+    fun formatTimer(time: Int, max: Int, prefix: String?): String {
         val color = if (time >= max * 0.66) "§a"
         else if (time >= max * 0.33) "§6"
         else "§c"

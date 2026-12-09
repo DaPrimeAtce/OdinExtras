@@ -1,5 +1,6 @@
 package com.daprimeatce.odinextras.features.impl.render
 
+/*import com.odtheking.odin.OdinMod
 import com.odtheking.odin.OdinMod.mc
 import com.odtheking.odin.clickgui.ClickGUI
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
@@ -14,7 +15,7 @@ object ClickGuiAddon {
         @Suppress("UNCHECKED_CAST")
         ClickGUI::class.java.getDeclaredField("panels")
             .apply { isAccessible = true }
-            .get(ClickGUI) as MutableList<Category>
+            .get(OdinMod.clickGUI) as MutableList<Category>
     }
 
     private var lastValue: Boolean? = null
@@ -51,10 +52,10 @@ object ClickGuiAddon {
 
     init {
         on<TickEvent.End> {
-            if (mc.gui.screen() != ClickGUI) return@on
+            if (mc.gui.screen() != OdinMod.clickGUI) return@on
             refresh()
         }
 
         EventBus.subscribe(this)
     }
-}
+}*/

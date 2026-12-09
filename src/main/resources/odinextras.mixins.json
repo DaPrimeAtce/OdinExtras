@@ -15,7 +15,6 @@
     "MixinChatUtils",
     "MixinItemEntityRenderer",
     "MixinModuleManager",
-    "MixinTerminalTitles",
-    "MixinPanel"
+    "MixinTerminalTitles"
   ]
 }

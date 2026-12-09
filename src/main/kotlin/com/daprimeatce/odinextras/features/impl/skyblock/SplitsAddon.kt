@@ -39,10 +39,10 @@ object SplitsAddon {
 
     enum class TimeLostTypes { NONE, LOCAL, PARTY }
 
-    val totalRunTime = Splits.HUD("Total Run Time", "Shows a split timer for the full run time.") { example -> drawTotalRunTime(example) }
-    val timeLostToLag = Splits.HUD("Time Lost To Lag", "Shows a split timer for how much run time is lost to lag.") { example -> drawTimeLostToLag(example) }
+    val totalRunTime = Splits.HUD("Total Run Time", "Shows a split timer for the full run time.", example = {drawTotalRunTime(true)}) {drawTotalRunTime(false)}
+    val timeLostToLag = Splits.HUD("Time Lost To Lag", "Shows a split timer for how much run time is lost to lag.", example = {drawTimeLostToLag(true)}) {drawTimeLostToLag(false)}
     val sendTimeLost = SelectorSetting("Send Time Lost", TimeLostTypes.LOCAL, "Sends to the chat the run time lost to lag.", listOf(TimeLostTypes.NONE, TimeLostTypes.LOCAL, TimeLostTypes.PARTY)).withDependency { timeLostToLag.isEnabled }
-    val stormDps = Splits.HUD("Storm DPS", "Show the split timer for Storm purple pillar DPS.") { example -> drawStormDps(example) }
+    val stormDps = Splits.HUD("Storm DPS", "Show the split timer for Storm purple pillar DPS.", example = {drawStormDps(true)}) {drawStormDps(false)}
 
     fun register() {
         val settings = Splits.settings
