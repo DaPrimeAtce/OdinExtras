@@ -31,7 +31,7 @@ object SplitsAddon {
 
     var startTimeStormMs: Long = -1
     var endTimeStormMs: Long = -1
-    var serverTicksStorm: Long = -1
+    var serverTicksStorm: Int = -1
     var startTickingStorm = false
 
     private val fixedWidth: Boolean
@@ -140,8 +140,8 @@ object SplitsAddon {
 
         if (startTimeStormMs == -1L) return 0 to 0
 
-        val totalTime = formatTime((if (endTimeStormMs > 0) endTimeStormMs else System.currentTimeMillis()) - startTimeStormMs, 2)
-        val displayText = if (tick)  totalTime + " §8(§7" + String.format("%.2f", serverTicksStorm / 20f) + "§8)" else totalTime
+        val totalTime = formatTime(if (endTimeStormMs > 0) endTimeStormMs else System.currentTimeMillis() - startTimeStormMs, 2)
+        val displayText = if (tick) totalTime + " §8(§7" + String.format("%.2f", serverTicksStorm / 20f) + "§8)" else totalTime
         text(Minecraft.getInstance().font, ("§3Storm DPS"), 0, 0, 0xFFFFFFFF.toInt())
 
         if (fixedWidth) text(Minecraft.getInstance().font, displayText, totalWidth - getStringWidth(displayText), 0, 0xFFFFFFFF.toInt())
@@ -171,6 +171,10 @@ object SplitsAddon {
             if (startTicking) {
                 serverTicks++
                 timeLost = formatTime((System.currentTimeMillis() - startTimeMs) - (serverTicks * 50), 2)
+            }
+
+            if (startTickingStorm) {
+                serverTicksStorm++
             }
         }
 
