@@ -61,6 +61,7 @@ object RagnarockAddon {     // realistically this could go under TickTimersAddon
                 SoundEvents.WOLF_SOUNDS.entries.any { it.value.adultSounds.deathSound.value().location == sound.value().location }
             ) {
                 startTimer = true
+                ragTickTime = 200
             }
         }
         EventBus.subscribe(this)
