@@ -37,6 +37,7 @@ object OdinExtras : ClientModInitializer {
         MapInfoAddon.register()
         LeapMenuAddon.register()
         RagnarockAddon.register()
+        DoorHighlightAddon.register()
 
         registerModules(ModuleManager.odinConfig,
             TeammateDeaths, TeammateNametags,   // Dungeon
