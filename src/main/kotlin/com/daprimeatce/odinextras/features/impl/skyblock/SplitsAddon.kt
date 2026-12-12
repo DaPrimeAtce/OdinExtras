@@ -82,7 +82,7 @@ object SplitsAddon {
         if (startTimeMs == -1L) return 0 to 0
 
         val maxWidth = getMaxSplitsWidth()
-        val totalTime = formatTime(if (endTimeMs > 0) endTimeMs else System.currentTimeMillis() - startTimeMs, 2)
+        val totalTime = formatTime((if (endTimeMs > 0) endTimeMs else System.currentTimeMillis()) - startTimeMs, 2)
         val displayText = if (tick) totalTime + " §8(§7" + String.format("%.2f", serverTicks / 20f) + "§8)" else totalTime
 
         text(Minecraft.getInstance().font,"§a§lTotal", 0, 0, 0xFFFFFFFF.toInt())
@@ -140,7 +140,7 @@ object SplitsAddon {
 
         if (startTimeStormMs == -1L) return 0 to 0
 
-        val totalTime = formatTime(if (endTimeStormMs > 0) endTimeStormMs else System.currentTimeMillis() - startTimeStormMs, 2)
+        val totalTime = formatTime((if (endTimeStormMs > 0) endTimeStormMs else System.currentTimeMillis()) - startTimeStormMs, 2)
         val displayText = if (tick) totalTime + " §8(§7" + String.format("%.2f", serverTicksStorm / 20f) + "§8)" else totalTime
         text(Minecraft.getInstance().font, ("§3Storm DPS"), 0, 0, 0xFFFFFFFF.toInt())
 
