@@ -23,6 +23,8 @@ object Chat: Module(
     private val hideInventoryFull by BooleanSetting("Hide Inventory Full", false, desc = "Removes the Inventory Full message. (Inventory full? Don't forget to check out your Storage inside the SkyBlock Menu!)").withDependency{ spamFilter }
     private val hideRadio by BooleanSetting("Hide Blazetekk Radio", false, desc = "Removes the Blazetekk™ Ham Radio message. (Your radio is weak. Find another enjoyer to boost it.)").withDependency{ spamFilter }
     private val hidePickupStash by BooleanSetting("Compact Pickup Stash", false, desc = "Removes an extra line from the Pickup Stash message. (>>> CLICK HERE to pick them up! <<<)").withDependency{ spamFilter }
+    private val hideSecretEssence by BooleanSetting("Hide Secret Essence", false, desc = "Removes the chat messages from wither essence secrets and essence chest secrets. (You found a Wither Essence! Everyone gains an extra essence! | ESSENCE! You found x10 Diamond Essence!)").withDependency { spamFilter }
+    private val hideSecretBlessing by BooleanSetting("Hide Secret Blessings", false, desc = "Removes the dungeon blessing messages from chat. (DUNGEON BUFF! A Blessing of Wisdom V was found! Granted you +29 & +1.15x Intelligence and +24 Speed.)").withDependency { spamFilter }
 
     private const val MESSAGE_LIFETIME = 3000 // milliseconds
     private var lastRemovedTime = -1L
@@ -65,7 +67,9 @@ object Chat: Module(
                 hideTeleport && RegexUtils.teleportRegex.matches(message) ||
                 hideInventoryFull && RegexUtils.inventoryFullRegex.matches(message) ||
                 hideRadio && RegexUtils.blaztekkRadioRegex.matches(message) ||
-                hidePickupStash && RegexUtils.pickupStashRegex.matches(message))
+                hidePickupStash && RegexUtils.pickupStashRegex.matches(message) ||
+                hideSecretEssence && RegexUtils.secretEssenceRegex.matches(message) ||
+                hideSecretBlessing && RegexUtils.secretBlessingRegex.matches(message))
                 cancel()
         }
     }
