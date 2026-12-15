@@ -56,8 +56,9 @@ object RagnarockAddon {     // realistically this could go under TickTimersAddon
         }
 
         onReceive<ClientboundSoundPacket> {     //  logic for ragnarock cast detection copied over from base Odin
-            if (pitch == 1.4920635f && mc.player?.mainHandItem?.itemId == "RAGNAROCK_AXE" &&
-                sound.value().location.toString()=="hypixel_skyblock:mob.wolf_howl1"    // fix taken from https://github.com/odtheking/Odin/pull/179 as I assume it will be merged soon, otherwise I will update it to whatever base Odin updates it to
+            if (pitch == 1.4920635f &&
+                (sound.value().location.toString() == "hypixel_skyblock:mob.wolf_howl1" || sound.value().location.toString() == "hypixel_skyblock:mob.wolf_howl2") &&
+                mc.player?.mainHandItem?.itemId == "RAGNAROCK_AXE" // adapted from https://github.com/odtheking/Odin/pull/179 and fixed
             ) {
                 startTimer = true
                 ragTickTime = 200
