@@ -15,7 +15,6 @@ import com.odtheking.odin.utils.render.getStringWidth
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.network.protocol.game.ClientboundSoundPacket
-import net.minecraft.sounds.SoundEvents
 
 object RagnarockAddon {     // realistically this could go under TickTimersAddon but Odin already has a module for Ragnarock in the Skyblock tab, so we use it instead
     val ragTimer = Ragnarock.HUD("Ragnarock Timer", "Displays a timer for how long you have remaining after casting Ragnarock. (timer format is dependant on your Tick Timer display settings)", example = {drawRagTimer(true)}) {drawRagTimer(false)}
@@ -58,7 +57,7 @@ object RagnarockAddon {     // realistically this could go under TickTimersAddon
 
         onReceive<ClientboundSoundPacket> {     //  logic for ragnarock cast detection copied over from base Odin
             if (pitch == 1.4920635f && mc.player?.mainHandItem?.itemId == "RAGNAROCK_AXE" &&
-                SoundEvents.WOLF_SOUNDS.entries.any { it.value.adultSounds.deathSound.value().location == sound.value().location }
+                sound.value().location.toString()=="hypixel_skyblock:mob.wolf_howl1"    // fix taken from https://github.com/odtheking/Odin/pull/179 as I assume it will be merged soon, otherwise I will update it to whatever base Odin updates it to
             ) {
                 startTimer = true
                 ragTickTime = 200
