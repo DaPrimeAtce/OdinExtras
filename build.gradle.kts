@@ -3,7 +3,6 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     id("net.fabricmc.fabric-loom")
     kotlin("jvm")
-    kotlin("plugin.compose")
     `maven-publish`
 }
 
@@ -48,12 +47,6 @@ dependencies {
     property("commodore_version").let {
         implementation("com.github.stivais:Commodore:$it")
         include("com.github.stivais:Commodore:$it")
-    }
-
-    bundled("androidx.compose.runtime:runtime-desktop:${property("compose_runtime_version")}") {
-        exclude("org.jetbrains.kotlin")
-        exclude("org.jetbrains.kotlinx", "kotlinx-coroutines-core")
-        exclude("org.jetbrains.kotlinx", "kotlinx-coroutines-core-jvm")
     }
 
 //    property("minecraft_lwjgl_version").let { lwjglVersion ->
