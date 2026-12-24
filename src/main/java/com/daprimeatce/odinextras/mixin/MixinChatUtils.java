@@ -38,7 +38,7 @@ public class MixinChatUtils {
     @Unique
     private static boolean calledFromOdinExtras() {
         for (StackTraceElement element : Thread.currentThread().getStackTrace()) {
-            if (element.getClassName().startsWith("com.daprimeatce")) {
+            if (element.getClassName().startsWith("com.daprimeatce.odinextras") && !element.getClassName().startsWith("com.daprimeatce.odinextras.features.impl.dungeon.MapInfoAddon")) {
                 return true;
             }
         }

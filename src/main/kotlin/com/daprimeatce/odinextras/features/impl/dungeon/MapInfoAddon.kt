@@ -61,7 +61,7 @@ object MapInfoAddon {
 
                 if (score270CustomTitle.value.isNotEmpty()) alert(score270CustomTitle.value.replace("&", "§"))
                 if (score270Message.value.isNotEmpty()) sendCommand("pc ${score270Message.value}")
-                modMessage("§b${DungeonUtils.score} §ascore reached in §6${DungeonUtils.dungeonTime} §8|| §e${DungeonUtils.floor?.name}§8.")
+                modMessage("§b${DungeonUtils.score} §ascore reached in §6${DungeonUtils.dungeonTime} §8|| §e${DungeonUtils.floor?.name}§8.", "§3Odin§aExtras §8»§r ")
             }
 
             else if (score300.enabled && !reached300 && DungeonUtils.inDungeons && score >= 300) {
@@ -69,7 +69,7 @@ object MapInfoAddon {
 
                 if (score300CustomTitle.value.isNotEmpty()) alert(score300CustomTitle.value.replace("&", "§"))
                 if (score300Message.value.isNotEmpty()) sendCommand("pc ${score300Message.value}")
-                modMessage("§b${DungeonUtils.score} §ascore reached in §6${DungeonUtils.dungeonTime} §8|| §e${DungeonUtils.floor?.name}§8.", "§3Odin §8»§r ")
+                modMessage("§b${DungeonUtils.score} §ascore reached in §6${DungeonUtils.dungeonTime} §8|| §e${DungeonUtils.floor?.name}§8.")
             }
         }
 
