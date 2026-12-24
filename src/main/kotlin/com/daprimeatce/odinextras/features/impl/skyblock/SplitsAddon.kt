@@ -27,6 +27,7 @@ object SplitsAddon {
     var startTicking = false
 
     var timeLost = "" // updates text per tick instead of per frame so it doesn't jitter as much
+    var timeLostMsg = ""
     var sentTime = false
     var timeLostTotal = "" // hopefully? stays accurate to end of run tick time
 
@@ -39,10 +40,12 @@ object SplitsAddon {
         get() = Splits.settings["Fixed Width"]?.value as? Boolean ?: false
 
     enum class TimeLostTypes { NONE, LOCAL, PARTY }
+    enum class TickTimeTypes { NONE, COMPACT, FULL }
 
     val totalRunTime = Splits.HUD("Total Run Time", "Shows a split timer for the full run time.", example = {drawTotalRunTime(true)}) {drawTotalRunTime(false)}
     val timeLostToLag = Splits.HUD("Time Lost To Lag", "Shows a split timer for how much run time is lost to lag.", example = {drawTimeLostToLag(true)}) {drawTimeLostToLag(false)}
     val sendTimeLost = SelectorSetting("Send Time Lost", TimeLostTypes.LOCAL, "Sends to the chat the run time lost to lag.", listOf(TimeLostTypes.NONE, TimeLostTypes.LOCAL, TimeLostTypes.PARTY)).withDependency { timeLostToLag.isEnabled }
+    val sendTickTime = SelectorSetting("Also Send Tick Time", TickTimeTypes.FULL, "Adds the total run tick time at the end of the send time lost message.", listOf(TickTimeTypes.NONE, TickTimeTypes.COMPACT, TickTimeTypes.FULL)).withDependency { sendTimeLost.value == TimeLostTypes.LOCAL || sendTimeLost.value == TimeLostTypes.PARTY }
     val stormDps = Splits.HUD("Storm DPS", "Show the split timer for Storm purple pillar DPS.", example = {drawStormDps(true)}) {drawStormDps(false)}
 
     fun register() {
@@ -52,6 +55,7 @@ object SplitsAddon {
         reordered["Total Run Time"] = totalRunTime
         reordered["Time Lost To Lag"] = timeLostToLag
         reordered["Send Time Lost"] = sendTimeLost
+        reordered["Also Send Tick Time"] = sendTickTime
         reordered["Storm DPS"] = stormDps
         reordered.putAll(settings)
 
@@ -62,7 +66,6 @@ object SplitsAddon {
         if (timeLostToLag !in ModuleManager.hudSettingsCache) ModuleManager.hudSettingsCache.add(timeLostToLag)
         if (stormDps !in ModuleManager.hudSettingsCache) ModuleManager.hudSettingsCache.add(stormDps)
     }
-
 
     private fun GuiGraphicsExtractor.drawTotalRunTime(example: Boolean): Pair<Int, Int> {
         val lineHeight = Minecraft.getInstance().font.lineHeight
@@ -191,8 +194,8 @@ object SplitsAddon {
                 startTicking = false
                 sentTime = true
                 schedule(10) {
-                    if (sendTimeLost.value == TimeLostTypes.LOCAL) modMessage("$timeLost lost to lag. (Run in tick time: $timeLostTotal)")
-                    else if (sendTimeLost.value == TimeLostTypes.PARTY) sendCommand("pc $timeLost lost to lag. (Run in tick time: $timeLostTotal)")
+                    if (sendTimeLost.value == TimeLostTypes.LOCAL) modMessage(timeLostMsg)
+                    else if (sendTimeLost.value == TimeLostTypes.PARTY) sendCommand("pc $timeLostMsg")
                 }
             }
 
@@ -205,6 +208,10 @@ object SplitsAddon {
                 endTimeStormMs = System.currentTimeMillis()
                 startTickingStorm = false
             }
+
+            if (sendTickTime.value == TickTimeTypes.FULL) timeLostMsg = "$timeLost lost to lag. (Run in tick time: $timeLostTotal)"
+            else if (sendTickTime.value == TickTimeTypes.COMPACT) timeLostMsg = "$timeLost lost to lag. ($timeLostTotal tt)"
+            else timeLostMsg = "$timeLost lost to lag."
         }
 
         EventBus.subscribe(this)
