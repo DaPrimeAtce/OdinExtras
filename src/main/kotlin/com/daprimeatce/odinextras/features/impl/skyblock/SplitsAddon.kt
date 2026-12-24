@@ -64,7 +64,7 @@ object SplitsAddon {
     }
 
 
-    fun GuiGraphicsExtractor.drawTotalRunTime(example: Boolean): Pair<Int, Int> {
+    private fun GuiGraphicsExtractor.drawTotalRunTime(example: Boolean): Pair<Int, Int> {
         val lineHeight = Minecraft.getInstance().font.lineHeight
         val tick = Splits.showTickTime
         val totalWidth = getStringWidth("Split 0: 0h 00m 00s" + (if (tick) " (0h 00m 00s)" else "")) + 2
