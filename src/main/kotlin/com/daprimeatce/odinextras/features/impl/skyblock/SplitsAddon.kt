@@ -23,11 +23,12 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 object SplitsAddon {
     var startTimeMs: Long = -1
     var endTimeMs: Long = -1
-    var serverTicks: Int = -1
+    var serverTicks: Long = -1
     var startTicking = false
 
     var timeLost = "" // updates text per tick instead of per frame so it doesn't jitter as much
     var sentTime = false
+    var timeLostTotal = "" // hopefully? stays accurate to end of run tick time
 
     var startTimeStormMs: Long = -1
     var endTimeStormMs: Long = -1
@@ -63,7 +64,7 @@ object SplitsAddon {
     }
 
 
-    private fun GuiGraphicsExtractor.drawTotalRunTime(example: Boolean): Pair<Int, Int> {
+    fun GuiGraphicsExtractor.drawTotalRunTime(example: Boolean): Pair<Int, Int> {
         val lineHeight = Minecraft.getInstance().font.lineHeight
         val tick = Splits.showTickTime
         val totalWidth = getStringWidth("Split 0: 0h 00m 00s" + (if (tick) " (0h 00m 00s)" else "")) + 2
@@ -150,7 +151,6 @@ object SplitsAddon {
         return totalWidth to lineHeight
     }
 
-
     init {
         on<LevelEvent.Load> {
             startTimeMs = -1
@@ -160,6 +160,7 @@ object SplitsAddon {
 
             timeLost = ""
             sentTime = false
+            timeLostTotal = ""
 
             startTimeStormMs = -1
             endTimeStormMs = -1
@@ -171,6 +172,7 @@ object SplitsAddon {
             if (startTicking) {
                 serverTicks++
                 timeLost = formatTime((System.currentTimeMillis() - startTimeMs) - (serverTicks * 50), 2)
+                timeLostTotal = formatTime((serverTicks * 50), 2)
             }
 
             if (startTickingStorm) {
@@ -189,8 +191,8 @@ object SplitsAddon {
                 startTicking = false
                 sentTime = true
                 schedule(10) {
-                    if (sendTimeLost.value == TimeLostTypes.LOCAL) modMessage("$timeLost lost to lag.", "§3Odin§aExtras §8»§r ")
-                    else if (sendTimeLost.value == TimeLostTypes.PARTY) sendCommand("pc $timeLost lost to lag")
+                    if (sendTimeLost.value == TimeLostTypes.LOCAL) modMessage("$timeLost lost to lag. (Run in tick time: $timeLostTotal)")
+                    else if (sendTimeLost.value == TimeLostTypes.PARTY) sendCommand("pc $timeLost lost to lag. (Run in tick time: $timeLostTotal)")
                 }
             }
 
